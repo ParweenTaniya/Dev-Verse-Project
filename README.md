@@ -70,8 +70,5 @@
   Generate backend code skeletons and API specs  
   Integrate with tools like JIRA, GitHub Projects, Figma  
 
-- Team:-  
-  Priya Kumari  
-  Tideesha Saha  
-  Prakriti Mukhopadhyay  
-  Debarati Das  
+- Thanks,
+- Taniya Parween
