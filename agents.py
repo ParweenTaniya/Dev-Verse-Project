@@ -6,15 +6,26 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 import os
 
 
-os.environ['GEMINI_API_KEY'] = ""
+os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "FALSE"
+
+os.environ["LITELLM_FORCE_GOOGLE_API_KEY"] = "true"
+
+
+api_key = os.getenv("GEMINI_API_KEY")
+print("Gemini Key Found:", bool(api_key))
+os.environ["LITELLM_PROVIDER"] = "google-ai"  # 👈 Force LiteLLM to use Google AI Studio, not Vertex
+os.environ["GEMINI_API_KEY"] = api_key
+
+
+
+#os.environ['GEMINI_API_KEY'] = ""
+print("Gemini Key Loaded:", os.getenv("GEMINI_API_KEY")[:8], "...")
 
 gemini_llm = LLM(
-    model="gemini/gemini-1.5-flash",
+    model="gemini-1.5-flash",
     verbose=True,
     temperature=0.3
 )
-
-
 
 
 business_analyst=Agent(

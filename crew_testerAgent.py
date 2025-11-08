@@ -1,7 +1,7 @@
 from crewai import Crew, Process
 from task import tester_task
 from agents import tester_agent
-from rag import retrieve_and_generate
+from rag import contextual_generation
 from datetime import datetime
 # import os
 from project_status import project_status
@@ -23,7 +23,7 @@ def work(text):
         process=Process.sequential
     )
 
-    prompt=retrieve_and_generate(text)
+    prompt=contextual_generation(text)
     tester_output = crew_test.kickoff(inputs={'topic': text+prompt})
     tester_text = tester_output.result if hasattr(tester_output, 'result') else str(tester_output)
 

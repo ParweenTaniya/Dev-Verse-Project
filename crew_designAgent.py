@@ -1,7 +1,7 @@
 from crewai import Crew, Process
 from task import design_task
 from agents import design_agent
-from rag import retrieve_and_generate
+from rag import contextual_generation
 from datetime import datetime
 # import os
 from project_status import project_status
@@ -25,7 +25,7 @@ def work(text):
         tasks=[design_task],
         process=Process.sequential
     )
-    prompt=retrieve_and_generate(text)
+    prompt=contextual_generation(text)
     design_output = crew_design.kickoff(inputs={'topic': text+prompt})
     design_text = design_output.result if hasattr(design_output, 'result') else str(design_output)
     with open("System_Design.txt", "w", encoding="utf-8") as file:

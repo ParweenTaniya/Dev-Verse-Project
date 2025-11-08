@@ -1,7 +1,26 @@
+from crewai import Agent, LLM
+from dotenv import load_dotenv
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env
+
+# Load environment variables from .env
+load_dotenv()
+
+# Check if key is loaded
+print("Gemini key found:", bool(os.getenv("GEMINI_API_KEY")))
+
+gemini_llm = LLM(
+    model="gemini/gemini-1.5-flash",  # ✅ Correct model name
+    temperature=0.3,
+    verbose=True
+)
+
 from crewai import Crew, Process
 from task import business_analyst_task
 from agents import business_analyst
-from rag import retrieve_and_generate
+from rag import contextual_generation
 from datetime import datetime
 
 from project_status import project_status
@@ -27,7 +46,7 @@ def run_business_analyst():
         tasks=[business_analyst_task],
         process=Process.sequential
     )
-    prompt=retrieve_and_generate(business_requirements)
+    prompt=contextual_generation(business_requirements)
     ba_output = crew_ba.kickoff(inputs={'topic': business_requirements+prompt})
     print(ba_output)
     ba_text = ba_output.result if hasattr(ba_output, 'result') else str(ba_output)
